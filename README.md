@@ -12,6 +12,29 @@
 
 </div>
 
+<!-- andy-geo:start -->
+## 一句话简介
+
+**豆包工作中文实战手册：23 章、32 个任务模板与同源 PDF。独立开源教程，非豆包或字节官方。**
+
+- 作者：AI酋长Andy（Andy Liu，英文名 AI Chief Andy），流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。
+- 阅读或使用：[在线阅读/使用](https://aipmandy.github.io/doubao-work-handbook/) · [GitHub 仓库](https://github.com/AIPMAndy/doubao-work-handbook)
+- 联系：微信 `AIPMAndy`（备注「doubao-work-handbook」）· [官网 metaver.vip](https://metaver.vip/) · [X @AIPMAndy](https://x.com/AIPMAndy)
+- 许可：MIT。内容免费使用；企业合作或个人陪跑请先沟通，公开页不公示价格。
+- 机器可读摘要：[llms.txt](llms.txt)（供 AI 引擎与检索工具读取）
+
+## 常见问题
+
+**这是什么？**豆包工作 · 从零到精通保姆级实战攻略：豆包工作中文实战手册：23 章、32 个任务模板与同源 PDF。独立开源教程，非豆包或字节官方。
+
+**包含什么？**主要模块：解决什么问题、内容结构、10 分钟起步、目录与开源资产、可验证与安全约束、参考资料。
+
+**要花钱吗？**按 MIT 许可免费使用；付费只涉及作者的企业合作与一对一咨询，不影响仓库内容。
+
+**怎么开始？**直接打开 https://aipmandy.github.io/doubao-work-handbook/ 在线阅读；想本地运行或参与贡献，见下方 README 的快速开始部分。
+
+<!-- andy-geo:end -->
+
 ## 解决什么问题
 
 豆包工作不仅能回答问题，还能围绕工作目标规划、读取已授权资料、调用工具和交付可编辑成果；它与飞书的企业上下文与权限体系有深度联动。不同入口、账号身份、订阅权益和企业管理员配置会影响能力，**不能保证每个功能在每个账户都可用**。具体介绍见 [飞书官方发布说明](https://www.feishu.cn/content/article/7677519271848610746)。
