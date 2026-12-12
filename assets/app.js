@@ -7,6 +7,19 @@ async function copyText(s){try{if(navigator.clipboard&&window.isSecureContext)aw
 $$('[data-copy]').forEach(b=>b.addEventListener('click',()=>copyText(b.dataset.copy)));
 let selected='全部';const query=$('#prompt-search');const cards=$$('.prompt-card');const tabs=$$('.tab');
 function filter(){const q=(query?.value||'').trim().toLowerCase();let shown=0;cards.forEach(c=>{const yes=(selected==='全部'||c.dataset.category===selected)&&(!q||(c.textContent+' '+c.dataset.prompt).toLowerCase().includes(q));c.classList.toggle('hide',!yes);shown+=Number(yes)});const n=$('#prompt-count');if(n)n.textContent=`当前显示 ${shown} / ${cards.length} 个模板`;const empty=$('#no-results');if(empty)empty.hidden=shown>0;}
+
+$('#prompt-count').setAttribute('role','status');
+const clearTasks = document.createElement('button');
+clearTasks.type='button';
+clearTasks.id='reset-tasks';
+clearTasks.className='search-again';
+clearTasks.textContent='清空筛选，查看全部模板';
+clearTasks.addEventListener('click', () => {
+  query.value='';
+  tabs.find(t=>t.dataset.cat==='全部').click();
+  query.focus();
+});
+$('#no-results').append(clearTasks);
 query?.addEventListener('input',filter);tabs.forEach(t=>t.addEventListener('click',()=>{selected=t.dataset.cat;tabs.forEach(x=>x.setAttribute('aria-pressed',String(x===t)));filter()}));filter();
 $$('.copy-prompt').forEach(b=>b.addEventListener('click',()=>{const p=b.closest('.prompt-card');copyText(p?.dataset.prompt||'')}));
 const fields=['#goal','#audience','#materials','#deliverable','#limitations'];
@@ -16,5 +29,476 @@ fields.forEach(f=>$(f)?.addEventListener('input',renderTask));renderTask();$('#c
 const calcFields=['#manual','#setup','#wait','#review','#rework','#repeat'];
 function calc(){const vs=calcFields.map(k=>Math.max(0,Number($(k)?.value)||0));const [manual,setup,wait,review,rework,repeat]=vs;const net=manual-setup-wait-review-rework;const result=$('#calc-result');const month=$('#calc-month');if(result){result.textContent=(net>=0?'+':'')+net.toFixed(0)+' 分钟';result.classList.toggle('negative',net<0)}if(month)month.textContent=`每月 ${repeat} 次：${(net*repeat/60).toFixed(1)} 小时（假设条件下的估算，非真实收益）`;}
 calcFields.forEach(s=>$(s)?.addEventListener('input',calc));calc();
-const nav=$('#site-nav');$('#menu-toggle')?.addEventListener('click',()=>{const open=nav?.classList.toggle('open');$('#menu-toggle').setAttribute('aria-expanded',String(open))});nav?.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{$('#site-nav')?.classList.remove('open');$('#menu-toggle')?.setAttribute('aria-expanded','false')}));
+})();
+
+
+/* Bilingual task reader. The share link only carries the selected public example. */
+;(() => {
+  'use strict';
+  const one = selector => document.querySelector(selector);
+  const all = selector => [...document.querySelectorAll(selector)];
+  const root = document.documentElement;
+  const langKey = 'doubao-work-handbook.language';
+  const params = new URLSearchParams(location.search);
+  let saved = '';
+  try { saved = localStorage.getItem(langKey) } catch {}
+  const requested = params.get('lang');
+  const valid = lang => ['zh', 'en'].includes(lang);
+  let english = valid(requested) ? requested === 'en' : valid(saved) ? saved === 'en' :
+      !/^zh(?:-|$)/i.test(navigator.language || 'zh');
+  const t = (zh, en) => english ? en : zh;
+  const current = new Map();
+  const pick = (key, options) => {
+    const index = options.indexOf(params.get(key));
+    return index < 0 ? 0 : index;
+  };
+  const status = one('.book-pop');
+  let delay;
+  function say(message) {
+    status.textContent = message;
+    clearTimeout(delay);
+    delay = setTimeout(() => { status.textContent = '' }, 3000);
+  }
+  const manual = one('.manual-copy');
+  async function copy(value, result) {
+    try {
+      await navigator.clipboard.writeText(value);
+      say(result || t('已复制，可直接粘贴','Copied to clipboard'));
+    } catch {
+      const field = manual.querySelector('textarea');
+      field.value = value;
+      field.rows = value.length < 50 ? 1 : 5;
+      if (!manual.open) manual.showModal();
+      field.focus();
+      field.select();
+    }
+  }
+  function choose(selector,fn) {
+    const items = all(selector);
+    return items.map((item,i) => {
+      item.addEventListener('click', () => {
+        items.forEach((el,j) => el.setAttribute('aria-pressed', String(j===i)));
+        fn(i);
+      });
+      return item;
+    });
+  }
+  const lang = one('.book-lang');
+  const menu = one('.book-more');
+  const toggle = one('.book-menu');
+  function openMenu(show) {
+    menu.hidden = !show;
+    menu.classList.toggle('open', show);
+    toggle.setAttribute('aria-expanded', String(show));
+    toggle.querySelector('path').setAttribute('d', show ? 'M5 5l14 14M5 19L19 5' : 'M3 7h18M3 12h18M3 17h18');
+    toggle.setAttribute('aria-label',show ? t('关闭菜单','Close menu') : t('打开菜单','Open menu'));
+  }
+  toggle.addEventListener('click', () => openMenu(menu.hidden));
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      openMenu(false);
+      toggle.focus();
+    }
+  });
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target) && !menu.hidden) openMenu(false);
+    const wx = event.target.closest('.book-wechat, [data-copy-wechat], [data-wechat], [data-copy="wechat"], [data-copy="AIPMAndy"], #wechatCopy');
+    if (wx) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      copy('AIPMAndy', t('已复制微信号 AIPMAndy','WeChat ID copied · AIPMAndy'));
+    }
+  },true);
+  document.addEventListener('focusin', e => {
+    if (!menu.hidden && !one('.book-bar').contains(e.target)) openMenu(false);
+  });
+  matchMedia('(min-width:1024px)').addEventListener('change', () => openMenu(false));
+  one('.book-share').addEventListener('click', () => {
+    const address = new URL(document.querySelector('link[rel="canonical"]').href);
+    current.forEach((value,key) => address.searchParams.set(key,value));
+    address.searchParams.set('lang', t('zh','en'));
+    copy(address.href,t('已复制分享链接','Share link copied'));
+  });
+  all('[data-lesson-copy]').forEach(button => button.addEventListener('click', () => {
+    copy(button.closest('.practice').querySelector('p').innerText);
+  }));
+  function showTarget(id) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    if (id==='edition' || el.closest('.original-source,.book-end')) root.classList.add('show-source');
+    if (el.matches('details')) el.open = true;
+    const detail = el.querySelector('details.lesson-detail');
+    if (detail) detail.open = true;
+    const trigger = el.querySelector('.team-trigger');
+    if (trigger?.getAttribute('aria-expanded') === 'false') trigger.click();
+  }
+  document.addEventListener('click',event => {
+    const anchor = event.target.closest('a[href^="#"]');
+    if (anchor) showTarget(anchor.hash.slice(1));
+  });
+  window.addEventListener('hashchange',() => showTarget(location.hash.slice(1)));
+  function jumpTo(id) {
+    showTarget(id);
+    const node = document.getElementById(id);
+    if (!node) return;
+    if (location.hash !== '#'+id) location.hash = id;
+    node.tabIndex = -1;
+    node.focus({preventScroll:true});
+    node.scrollIntoView({block:'start'});
+  }
+  const examples = [
+  [
+    "meeting",
+    "整理例会待办",
+    "Meeting actions",
+    "从纪要提取负责人、动作和期限，没说的写待确认。",
+    "Extract owners, actions and deadlines. Mark any missing detail as unconfirmed.",
+    "模拟会议记录",
+    "Fictional meeting notes",
+    "项目负责人",
+    "Project lead",
+    "行动表",
+    "Action list",
+    "小林 · 竞品功能对照",
+    "Lin · Compare features",
+    "周五 18:00",
+    "Fri 18:00",
+    "小周 · 演示初稿",
+    "Zhou · Demo draft",
+    "周四",
+    "Thu",
+    "小吴 · 权限清单",
+    "Wu · Check access",
+    "待确认",
+    "Unconfirmed"
+  ],
+  [
+    "weekly",
+    "写项目周报",
+    "Weekly update",
+    "根据本周记录列出进展、证据与阻塞，区分计划和已完成的工作。",
+    "Use the weekly notes to separate completed work, evidence, blockers and upcoming plans.",
+    "模拟工作日志",
+    "Sample work log",
+    "部门经理",
+    "Team lead",
+    "周报摘要",
+    "Weekly summary",
+    "整理 12 条访谈摘录",
+    "12 interview notes",
+    "已完成",
+    "Done",
+    "首页文案评审",
+    "Review copy",
+    "待反馈",
+    "In review",
+    "下周上线排期",
+    "Plan release",
+    "待确认",
+    "Unconfirmed"
+  ],
+  [
+    "research",
+    "对照竞品",
+    "Product comparison",
+    "按同一标准比较两份公开资料，逐行注明出处，信息缺失时保留空白并列为待确认。",
+    "Compare two public documents using the same criteria. Cite the source for each row and list any missing information.",
+    "两份虚构产品说明",
+    "Two mock product sheets",
+    "产品经理",
+    "Product manager",
+    "功能对照表",
+    "Feature matrix",
+    "产品 A · 离线阅读",
+    "A · Offline reading",
+    "文档第 2 页",
+    "Sheet p. 2",
+    "产品 B · 导出 CSV",
+    "B · CSV export",
+    "文档第 4 页",
+    "Sheet p. 4",
+    "跨端同步",
+    "Device sync",
+    "待确认",
+    "Unconfirmed"
+  ]
+];
+
+  const columns = ['goal','audience','materials','deliverable','limitations'];
+  let active = pick('sample',examples.map(row => row[0]));
+  const tabs = choose('.docs-switch button',i => {active = i;renderTask()});
+  function entry(n) { return examples[active][english ? n+1 : n] }
+  function values() {
+    return [entry(3),entry(7),entry(5),entry(9)+' · Markdown',
+      t('保留原文件。列出缺失信息，不猜测，也不发送。','Keep the originals intact. List missing details, never invent them, and do not send anything.')];
+  }
+  function renderTask() {
+    current.set('sample',examples[active][0]);
+    tabs.forEach((tab,j) => tab.setAttribute('aria-pressed',String(j===active)));
+    one('#sheet-no').textContent = '0' + (active+1);
+    one('#sheet-kind').textContent = entry(9);
+    one('#sheet-brief').textContent = entry(3);
+    all('.paper-content li').forEach((el,j) => {
+      el.firstElementChild.textContent = entry(11+j*4);
+      el.lastElementChild.textContent = entry(13+j*4);
+    });
+  }
+  let touched = false;
+  columns.forEach(id => one('#'+id).addEventListener('input',e=>{if(e.isTrusted)touched=true}));
+  one('#use-sheet').addEventListener('click',() => {
+    if(touched && !confirm(t('用这份示例替换当前委托书里的编辑内容？','Replace your current edits with this example?')))return;
+    const parts=values();
+    columns.forEach((id,j) => {one('#'+id).value = parts[j]});
+    one('#goal').dispatchEvent(new Event('input',{bubbles:true}));
+    touched = false;
+    jumpTo('builder');
+    one('#goal').focus({preventScroll:true});
+  });
+  one('#copy-sheet').addEventListener('click', () => {
+    const keys = t(['目标','验收人','输入','输出','限制'],['Task','Reviewer','Input','Output','Limits']);
+    const text = values().map((value,j) => keys[j] + ' — ' + value).join('\n');
+    copy(text + '\n' + t('先给计划，再逐行附上证据。把所有需要人确认的决定留在草稿里。','Start with a plan. Cite the evidence for each row. Leave all decisions pending human review.'));
+  });
+
+  // The companion index points to the same roles, chapter IDs and templates as the full edition.
+  const entries = [
+  [
+    "Meeting notes to actions",
+    "Turn the notes into a table of owners, actions, deadlines and evidence. Flag missing details for the host. Do not send any reminders."
+  ],
+  [
+    "File naming plan",
+    "Sort 15 sample names by project and date. Propose consistent names, flag collisions and show an old-to-new mapping without renaming files."
+  ],
+  [
+    "Request to plan",
+    "Break the request into an outcome, inputs, dependencies and a two-week plan. Flag assumptions and questions for the owner."
+  ],
+  [
+    "Executive summary",
+    "Draft one page explaining the decision needed, evidence, risks and open questions. Cite the page behind each number."
+  ],
+  [
+    "Weekly report",
+    "Organize the work log into completed work, evidence, blockers and next steps. Separate plans from results and leave unknown dates blank."
+  ],
+  [
+    "Presentation outline",
+    "Use the approved research to outline slides. Give each slide one claim, source, visual idea and speaker note. List any unsupported claims."
+  ],
+  [
+    "Contract details",
+    "Extract parties, dates and obligations from a fictional contract. Cite the original pages and flag ambiguous terms for qualified review."
+  ],
+  [
+    "Document consistency",
+    "Compare headings, dates and terms in three samples. Draft a style sheet, flag conflicts and suggest edits without changing the originals."
+  ],
+  [
+    "Sales data",
+    "Check a synthetic order sheet for duplicate IDs and missing values. Show totals per product and a second calculation of the grand total."
+  ],
+  [
+    "Conversion funnel",
+    "Define each stage using the supplied events. Count unique visitors, state each denominator and locate the largest drop."
+  ],
+  [
+    "Budget variance",
+    "Align planned and actual costs by date, currency and category. Compute differences and cite each source row."
+  ],
+  [
+    "Daily metrics",
+    "Extract the agreed indicators with dates, formulas and source columns. Show an exception list for missing data."
+  ],
+  [
+    "Competitor research",
+    "Compare three features using public product pages. Include dates and source links. Leave unconfirmed capabilities open."
+  ],
+  [
+    "Industry brief",
+    "Summarize three developments, their dates, evidence and impact. Label opinions and consider evidence against each interpretation."
+  ],
+  [
+    "Tender requirements",
+    "Compare the public notices. Extract requirements, deadlines and exceptions with source links. Flag differences for human review."
+  ],
+  [
+    "Feishu meeting follow-up",
+    "Draft assignments from anonymized notes. Cite the action, owner and date. Leave the messages unsent for the host."
+  ],
+  [
+    "Feishu retrospective",
+    "Group project notes into objectives, results, decisions and missed assumptions. Cite a dated record and propose one change."
+  ],
+  [
+    "Knowledge search",
+    "Answer from the approved documents only. Cite each title and section and report gaps or conflicting claims separately."
+  ],
+  [
+    "Open source post ideas",
+    "Find three useful details in the project README. Draft one short post per finding with a link to the original evidence."
+  ],
+  [
+    "Long-form writing",
+    "Draft a claim-by-claim outline. Separate verified facts from commentary and list missing interviews before drafting."
+  ],
+  [
+    "Short video script",
+    "Outline a 15-second storyboard with duration, narration, scene and asset requirements. Check the total time and flag rights to confirm."
+  ],
+  [
+    "Adapt a post",
+    "Rewrite the approved draft for three audiences. Keep names and dates consistent, explain the changes and do not publish."
+  ],
+  [
+    "AI job skills",
+    "Group the sample job descriptions by recurring skill. Cite an example and suggest a portfolio sample for each group."
+  ],
+  [
+    "Interview practice",
+    "Ask one follow-up question at a time using a redacted résumé and job description. Flag any unsupported claims."
+  ],
+  [
+    "Customer acquisition",
+    "Map a fictional journey from first contact to repeat purchase. Identify gaps and propose one test with a measurable outcome."
+  ],
+  [
+    "Decision memo",
+    "Draft a one-page memo explaining the decision, two options and their risks. Include the strongest objection to the recommended option."
+  ],
+  [
+    "Client proposal",
+    "Prepare a scope, deliverables and review stages from the anonymized request. Flag missing inputs. Leave prices and dates for confirmation."
+  ],
+  [
+    "Weekly briefing",
+    "Define sources, time zone, output location and response to empty inputs. Preview a draft without enabling any schedule."
+  ],
+  [
+    "Repository digest",
+    "Read the supplied change log. Group entries by area and flag potential breaking changes with references. Do not edit files."
+  ],
+  [
+    "Approval review",
+    "List external messages, payments, deletions and permission changes. Record the required approval and pause before any action."
+  ],
+  [
+    "Delivery checklist",
+    "Match requested items to files, evidence and acceptance rules. Distinguish missing work from untested work."
+  ],
+  [
+    "Migration inventory",
+    "List reusable instructions, sample inputs and output formats. Flag tool-specific dependencies and sensitive details to exclude."
+  ]
+];
+  const finder = one('#index-search');
+  const list = one('#index-results');
+  const more = one('#index-more');
+  const tally = one('#index-tally');
+  let limit = 5;
+  function node(tag, text) {
+    const element = document.createElement(tag);
+    element.textContent = text;
+    return element;
+  }
+  function renderIndex() {
+    const query = finder.value.trim().toLowerCase();
+    const hits = entries.map(([title,brief],index)=>({title,brief,index})).filter(row =>
+      (row.title+' '+row.brief).toLowerCase().includes(query)
+    );
+    const fragment = document.createDocumentFragment();
+    hits.slice(0,limit).forEach(({title,brief,index}) => {
+      const detail = document.createElement('details');
+      const n = String(index+1).padStart(2,'0');
+      const heading = node('summary',title);
+      heading.prepend(node('span',n));
+      const intro = node('p',brief);
+      const action = node('button','Copy exercise');
+      action.type='button';
+      action.addEventListener('click',() => copy(title+'\n\n'+brief));
+      const original = node('a','Full version in Chinese ↗');
+      const card=all('.prompt-card')[index];
+      card.id='template-'+n;
+      original.href='#'+card.id;
+      original.addEventListener('click',()=>{
+        one('#prompt-search').value='';
+        one('[data-cat="全部"]').click();
+      });
+      detail.append(heading,intro,action,original);
+      fragment.append(detail);
+    });
+    list.replaceChildren(fragment);
+    tally.textContent = hits.length ? hits.length + ' of ' + entries.length : 'No matches. Try a shorter term.';
+    more.hidden = hits.length <= limit;
+    more.textContent = 'Show all '+hits.length;
+  }
+  finder.addEventListener('input',()=>{limit=5;renderIndex()});
+  one('#index-clear').addEventListener('click',()=>{
+    finder.value='';
+    limit=5;
+    renderIndex();
+    finder.focus();
+  });
+  more.addEventListener('click',()=>{
+    limit=entries.length;
+    renderIndex();
+    list.querySelectorAll('summary')[5]?.focus();
+  });
+  renderIndex();
+
+  // This exercise runs entirely on this page, including feedback and reset.
+  const checkForm = one('#practice-check form');
+  const result = checkForm.querySelector('.feedback');
+  checkForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const v = Object.fromEntries(new FormData(checkForm));
+    const matches = v.due==='1' && v.owner==='1' && v.figures==='1';
+    result.textContent = matches ? "Correct. Maya owns the outline due Friday. The figures still need an owner and a date. Ask the meeting host about both." : "Try again. Only the first sentence names a person and a date. Do not carry them over to the second action.";
+    if (result.getBoundingClientRect().bottom > innerHeight) result.scrollIntoView({block:'nearest'});
+  });
+  checkForm.addEventListener('input', () => { result.textContent = '' });
+  checkForm.addEventListener('reset', () => {
+    result.textContent = '';
+    checkForm.querySelector('input,select').focus();
+  });
+  all('.to-index,.end-index,.read-return a').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      link.closest('dialog')?.close();
+      jumpTo('field-index');
+    });
+  });
+
+  const title = document.title;
+  const desc = one('meta[name="description"]');
+  const summary = desc.content;
+  function localize() {
+    root.lang = t('zh-CN','en');
+    lang.lang = t('en','zh-CN');
+    lang.setAttribute('aria-label',t('EN · Switch to English','中文 · 切换到中文'));
+    document.title = t(title,lang.dataset.title);
+    desc.content = t(summary,lang.dataset.description);
+    openMenu(false);
+    all('[data-zh-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.zhLabel,el.dataset.enLabel)));
+    renderTask();
+  }
+  lang.addEventListener('click', () => {
+    english = !english;
+    const code = t('zh','en');
+    try { localStorage.setItem(langKey,code) } catch {}
+    const url = new URL(location.href);
+    if (url.searchParams.has('lang')) {
+      url.searchParams.set('lang',code);
+      try {history.replaceState(history.state,'',url)} catch {}
+    }
+    root.classList.toggle('show-source',!!one('.original-source') && scrollY > one('.colophon').offsetTop);
+    localize();
+  });
+  localize();
+  if (location.hash) requestAnimationFrame(() => {
+    const id = location.hash.slice(1);
+    showTarget(id);
+    document.getElementById(id)?.scrollIntoView({block:'start',behavior:'instant'});
+  });
 })();

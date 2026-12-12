@@ -15,9 +15,9 @@ try:
  with sync_playwright() as p:
   browser=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox'])
   for w,h,device in [(1440,900,'desktop'),(390,844,'mobile'),(360,740,'small-mobile')]:
-   context=browser.new_context(viewport={'width':w,'height':h},device_scale_factor=1)
+   context=browser.new_context(locale='zh-CN',viewport={'width':w,'height':h},device_scale_factor=1)
    page=context.new_page();page.set_content(raw,wait_until='domcontentloaded');page.add_style_tag(content=css);page.add_script_tag(content=js);page.wait_for_timeout(150)
-   assert page.title().startswith('豆包工作保姆级'),page.title()
+   assert page.title().startswith('豆包工作实战手册'),page.title()
    assert page.locator('.prompt-card').count()==32
    assert page.locator('.chapter').count()==23
    assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth+2'),f'overflow on {device}'
