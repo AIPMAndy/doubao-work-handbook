@@ -1,10 +1,23 @@
 # 豆包工作保姆级实战攻略 / AI 酋长 Andy
 
-Website: https://aipmandy.github.io/doubao-work-handbook/
-Repository: https://github.com/AIPMAndy/doubao-work-handbook
-Author: AI 酋长 Andy, https://metaver.vip/
-Company: https://www.a6no1.cn/
-Official product website: https://www.doubao.com/work
-Last verified: 2026-11-14
+[网页版手册](https://aipmandy.github.io/doubao-work-handbook/)含 23 章、32 个任务模板，可免费阅读。星觉科技独立制作，非豆包、字节跳动或飞书官方教程。练习使用模拟数据。
 
-This is an independent third-party open-source tutorial, not endorsed by ByteDance/Feishu. 23 chapters and 32 task templates, all demonstrations synthetic. See content/sources.json for primary sources.
+## 把会议记录整理成行动表
+
+1. 按[入门练习](https://aipmandy.github.io/doubao-work-handbook/#quick)打开[模拟例会记录](https://aipmandy.github.io/doubao-work-handbook/examples/meeting-demo.md)，区分已经决定的任务和仍需确认的事项。
+2. 在[模板库](https://aipmandy.github.io/doubao-work-handbook/#prompts)搜索“会议”，复制会议纪要转行动表模板。也可以用[任务委托书生成器](https://aipmandy.github.io/doubao-work-handbook/#builder)填写目标、受众、材料、交付物和限制，检查预览后自行复制到豆包工作。
+3. 要求输出 Markdown 表格，每行列出任务、负责人、截止时间和原文依据。对照[验收清单](https://aipmandy.github.io/doubao-work-handbook/templates/acceptance-checklist.csv)检查结果。小林的竞品对比表须在周五 18:00 前提交，小吴核对权限的完成日期应标为“待确认”。
+4. 换用自己的材料前，先阅读[权限与信息治理](https://aipmandy.github.io/doubao-work-handbook/#ch20)，只提供获准使用的脱敏内容。生成草稿后由人复核，未经确认不对外发送。
+
+## 复用与核验
+
+- [任务委托协议](https://aipmandy.github.io/doubao-work-handbook/templates/agent-task-protocol.md)可保存为 Markdown，下次按实际任务改写。
+- [净省时计算器](https://aipmandy.github.io/doubao-work-handbook/#calculator)从手工耗时中扣除设置、等待、审核和返工耗时，结果可能为负。
+- [完整章节](https://aipmandy.github.io/doubao-work-handbook/#chapters)与[中文 PDF](https://aipmandy.github.io/doubao-work-handbook/downloads/doubao-work-handbook.pdf)提供完整教程。
+- [资料来源与适用边界](https://aipmandy.github.io/doubao-work-handbook/#trust)列出原始依据。资料核验日期为 2026-11-14，当前功能和资费以[豆包工作官网](https://www.doubao.com/work)为准。
+
+## English
+
+[Open the handbook](https://aipmandy.github.io/doubao-work-handbook/) and choose English for guided exercises. The full chapters, templates and PDF are in Chinese. This independent tutorial uses simulated examples.
+
+[AI 酋长 Andy](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/) · [GitHub 源码](https://github.com/AIPMAndy/doubao-work-handbook)
