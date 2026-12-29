@@ -1,4 +1,4 @@
-# 豆包工作保姆级实战攻略 / AI 酋长 Andy
+# 豆包工作保姆级实战攻略 / AI酋长Andy
 
 [网页版手册](https://aipmandy.github.io/doubao-work-handbook/)含 23 章、32 个任务模板，可免费阅读。星觉科技独立制作，非豆包、字节跳动或飞书官方教程。练习使用模拟数据。
 
@@ -20,4 +20,4 @@
 
 [Open the handbook](https://aipmandy.github.io/doubao-work-handbook/) and choose English for guided exercises. The full chapters, templates and PDF are in Chinese. This independent tutorial uses simulated examples.
 
-[AI 酋长 Andy](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/) · [GitHub 源码](https://github.com/AIPMAndy/doubao-work-handbook)
+[AI酋长Andy](https://metaver.vip/) · [星觉科技](https://www.a6no1.cn/) · [GitHub 源码](https://github.com/AIPMAndy/doubao-work-handbook)
