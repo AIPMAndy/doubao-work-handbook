@@ -2,6 +2,18 @@
 
 [网页版手册](https://aipmandy.github.io/doubao-work-handbook/)含 23 章、32 个任务模板，可免费阅读。星觉科技独立制作，非豆包、字节跳动或飞书官方教程。练习使用模拟数据。
 
+## 只读练习 · 会议纪要没写负责人，行动表怎么填？
+
+- [看简答与推导](https://aipmandy.github.io/doubao-work-handbook/#worked-example) · [Worked example](https://aipmandy.github.io/doubao-work-handbook/?lang=en#worked-example)
+- 模拟输入　会议原话是“Maya 周五前发提纲。还需要有人核对数字。”
+- 预期输出　提纲由 Maya 负责，期限是周五。核对数字的负责人和期限均待确认。
+- 例外与边界　逐项保留原话，向主持人确认缺项。不要把上一项的期限套给下一项，也不要发送提醒。
+- [英文原题](https://aipmandy.github.io/doubao-work-handbook/?lang=en#practice-check)　due = Friday · owner = Unassigned · figures = No deadline
+- [延伸阅读 · 入门练习 · 另一份会议记录](https://aipmandy.github.io/doubao-work-handbook/?lang=zh#quick) · [原始资料 · examples/meeting-demo.md](https://aipmandy.github.io/doubao-work-handbook/examples/meeting-demo.md)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- Who owns an action if the meeting notes never say? “Maya will send the outline by Friday. We also need someone to check the figures.” Maya owns the outline due Friday. The figures check has no assigned owner or deadline. Keep the source quote and ask the chair to confirm both missing fields. Do not carry over Friday or send reminders.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
+
 ## 把会议记录整理成行动表
 
 1. 按[入门练习](https://aipmandy.github.io/doubao-work-handbook/#quick)打开[模拟例会记录](https://aipmandy.github.io/doubao-work-handbook/examples/meeting-demo.md)，区分已经决定的任务和仍需确认的事项。
@@ -12,7 +24,7 @@
 ## 复用与核验
 
 - [任务委托协议](https://aipmandy.github.io/doubao-work-handbook/templates/agent-task-protocol.md)可保存为 Markdown，下次按实际任务改写。
-- [净省时计算器](https://aipmandy.github.io/doubao-work-handbook/#calculator)从手工耗时中扣除设置、等待、审核和返工耗时，结果可能为负。
+- [净省时计算器](https://aipmandy.github.io/doubao-work-handbook/#calculator)从手工耗时中扣除设置、等待、审核和返工耗时，结果可能为负。输入 5 项整分钟数和每月次数，均为非负整数。空值或不合法输入不显示计算结果。演示为每次 50 − 5 − 8 − 12 − 4 = 21 分钟，每月 8 次合计 2.8 小时。
 - [完整章节](https://aipmandy.github.io/doubao-work-handbook/#chapters)与[中文 PDF](https://aipmandy.github.io/doubao-work-handbook/downloads/doubao-work-handbook.pdf)提供完整教程。
 - [资料来源与适用边界](https://aipmandy.github.io/doubao-work-handbook/#trust)列出原始依据。资料核验日期为 2026-11-14，当前功能和资费以[豆包工作官网](https://www.doubao.com/work)为准。
 

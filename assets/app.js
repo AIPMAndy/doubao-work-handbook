@@ -27,7 +27,31 @@ function taskText(){const v=fields.map(x=>$(x)?.value.trim()||'');return `【目
 function renderTask(){const box=$('#task-preview');if(box)box.textContent=taskText()}
 fields.forEach(f=>$(f)?.addEventListener('input',renderTask));renderTask();$('#copy-task')?.addEventListener('click',()=>copyText(taskText()));$('#download-task')?.addEventListener('click',()=>{const blob=new Blob([taskText()],{type:'text/markdown;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='my-doubao-task-protocol.md';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);tell('任务协议已导出')});
 const calcFields=['#manual','#setup','#wait','#review','#rework','#repeat'];
-function calc(){const vs=calcFields.map(k=>Math.max(0,Number($(k)?.value)||0));const [manual,setup,wait,review,rework,repeat]=vs;const net=manual-setup-wait-review-rework;const result=$('#calc-result');const month=$('#calc-month');if(result){result.textContent=(net>=0?'+':'')+net.toFixed(0)+' 分钟';result.classList.toggle('negative',net<0)}if(month)month.textContent=`每月 ${repeat} 次：${(net*repeat/60).toFixed(1)} 小时（假设条件下的估算，非真实收益）`;}
+$('#calculator .calcform').hidden=false;
+$('#calc-static').hidden=true;
+function calc(){
+  const inputs=calcFields.map(k=>$(k));
+  const invalid=inputs.filter(el=>!el.validity.valid||!Number.isSafeInteger(el.valueAsNumber));
+  inputs.forEach(el=>el.setAttribute('aria-invalid',String(invalid.includes(el))));
+  const result=$('#calc-result'),month=$('#calc-month'),warning=$('#calc-message');
+  function pause(reason){
+    warning.textContent=reason;
+    result.classList.remove('negative');
+    result.textContent='—';
+    month.textContent='';
+  }
+  if(invalid.length){
+    pause('请检查“'+invalid[0].labels[0].textContent.trim()+'”，填写非负整数，不能留空。');
+    return;
+  }
+  const [manual,setup,wait,review,rework,repeat]=inputs.map(el=>el.valueAsNumber);
+  const net=manual-setup-wait-review-rework;
+  if(!Number.isSafeInteger(net)||!Number.isSafeInteger(net*repeat)){
+    pause('数值过大，无法可靠估算。请核对耗时和次数。');
+    return;
+  }
+  warning.textContent='';
+  if(result){result.textContent=(net>=0?'+':'')+net.toFixed(0)+' 分钟';result.classList.toggle('negative',net<0)}if(month)month.textContent=`每月 ${repeat} 次：${(net*repeat/60).toFixed(1)} 小时（假设条件下的估算，非真实收益）`;}
 calcFields.forEach(s=>$(s)?.addEventListener('input',calc));calc();
 })();
 

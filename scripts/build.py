@@ -42,6 +42,29 @@ def ui_site():
 <meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:title" content="豆包工作实战手册 · 从会议纪要到行动表｜Andy">
 <meta name="twitter:description" content="用模拟会议、周报与竞品资料练习给豆包工作写任务。可编辑委托书、32 个工作模板、23 章教程与免费 PDF。">
+<style>
+html:has(#worked-example:target){{scroll-behavior:auto}}
+#worked-example{{background:var(--sheet);color:var(--type);font-family:var(--bodyface);scroll-margin-top:1rem;overflow-wrap:anywhere}}
+#worked-example .book-in{{padding-block:clamp(22px,3vw,38px);border-top:1px solid var(--hair);border-bottom:1px solid var(--hair)}}
+#worked-example h2{{color:inherit;margin:0 0 .5em;font:600 clamp(19px,2vw,25px)/1.4 var(--bookface);letter-spacing:-.01em}}
+#worked-example p{{margin:.45em 0 0;max-width:76ch;font:400 16px/1.7 var(--bodyface);color:inherit}}
+#worked-example .example-note{{font-size:14px;color:var(--book-muted)}}
+#worked-example details{{background:transparent;color:inherit;border:0;margin:6px 0 0;padding:0;box-shadow:none}}
+#worked-example summary,#worked-example a{{font:600 14px/1.45 var(--bodyface);color:var(--inkmark);cursor:pointer}}
+#worked-example summary{{display:list-item;min-height:44px;padding:12px 0;list-style:revert}}
+#worked-example summary::after{{content:none}}
+#worked-example .example-refs{{display:flex;gap:0 24px;flex-wrap:wrap;margin-top:8px}}
+#worked-example a{{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}}
+#worked-example :focus-visible{{outline:2px solid currentColor;outline-offset:3px}}
+</style>
+<style>
+#calculator .calcform[hidden]{{display:none}}
+#calculator .calc-output{{min-width:0;overflow-wrap:anywhere}}
+#calculator #calc-message:empty{{display:none}}
+#calculator #calc-message{{font-size:15px;color:#ffe2c9}}
+#calculator input[aria-invalid=true]{{border-color:#ffbd9b}}
+#calculator input:focus-visible{{outline:2px solid #ffedc4;outline-offset:3px}}
+</style>
 </head><body>
 <a class="book-skip" href="#start"><span class="cn-text" lang="zh-CN">跳到正文</span><span class="en-text" lang="en">Skip to content</span></a>
 <header class="book-bar">
@@ -163,6 +186,34 @@ def ui_site():
       <button type="button" class="book-share"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 15l6-6M7 10l-3 3a5 5 0 0 0 7 7l3-3m-4-10 3-3a5 5 0 0 1 7 7l-3 3"/></svg><span class="cn-text" lang="zh-CN">分享链接</span><span class="en-text" lang="en">Share</span></button>
     </div>
   </div>
+  <section id="worked-example" tabindex="-1">
+    <div class="book-in">
+      <div class="cn-text" lang="zh-CN" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">会议纪要没写负责人，行动表怎么填？</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">提纲由 Maya 负责，期限是周五。核对数字的负责人和期限均待确认。</p>
+          <p class="example-note">逐项保留原话，向主持人确认缺项。不要把上一项的期限套给下一项，也不要发送提醒。</p>
+        </div>
+        <details><summary>查看模拟输入与出处</summary>
+          <p itemprop="text">会议原话是“Maya 周五前发提纲。还需要有人核对数字。”</p>
+          <div class="example-refs"><a itemprop="citation" href="?lang=zh#quick">入门练习 · 另一份会议记录</a><a itemprop="citation" href="examples/meeting-demo.md">查看原文</a><a itemprop="citation" href="?lang=en#practice-check">试做英文原题</a><a href="llms.txt">AI 导读</a></div>
+          <p class="example-note">互动原题需要启用脚本。也可直接按以上样例复核，无需登录。</p>
+        </details>
+      </div>
+      <div class="en-text" lang="en" itemscope itemtype="https://schema.org/Question">
+        <h2 itemprop="name">Who owns an action if the meeting notes never say?</h2>
+        <div itemprop="suggestedAnswer" itemscope itemtype="https://schema.org/Answer">
+          <p itemprop="text">Maya owns the outline due Friday. The figures check has no assigned owner or deadline.</p>
+          <p class="example-note">Keep the source quote and ask the chair to confirm both missing fields. Do not carry over Friday or send reminders.</p>
+        </div>
+        <details><summary>Sample inputs and sources</summary>
+          <p itemprop="text">“Maya will send the outline by Friday. We also need someone to check the figures.”</p>
+          <div class="example-refs"><a itemprop="citation" href="?lang=zh#quick">Another meeting example (ZH)</a><a itemprop="citation" href="examples/meeting-demo.md">Source notes (ZH)</a><a itemprop="citation" href="?lang=en#practice-check">Check your answer</a><a href="llms.txt">AI reading guide</a></div>
+          <p class="example-note">The interactive check requires JavaScript. You can also verify the example above by hand.</p>
+        </details>
+      </div>
+    </div>
+  </section>
   <section class="lessons-en en-text" lang="en" id="field-index">
       <div class="book-in">
         <div>
@@ -218,7 +269,7 @@ def ui_site():
 <section class="section alt" id="builder"><div class="wrap"><div class="section-overline">TASK BRIEF GENERATOR</div><h2 class="section-title">帮你把一句话，变成完整任务委托书</h2><p class="section-sub">不用注册，输入留在当前浏览器页面；点击复制后粘贴到豆包工作。外部发送、生产数据操作始终需你确认。</p><div class="feature-split"><div class="info-panel"><h3>执行前先把 8 件事说清楚</h3><p>先定义可验收结果，再让工具思考如何做到。未授权的能力不要假设。</p><ol class="steps"><li>任务目标与交付对象</li><li>可以使用的材料与来源</li><li>时效、风险与操作边界</li><li>输出格式与验收清单</li></ol><div class="note">第一性原理 × 五步法：质疑 → 删除 → 简化 → 提速 → 最后自动化。</div></div><div class="builder"><h3>任务协议生成器</h3><div class="formfield"><label for="goal">要完成什么？</label><input id="goal" value="把 1 份会议纪要整理成可执行的行动表" autocomplete="off"></div><div class="formfield"><label for="audience">谁来验收？</label><input id="audience" value="项目负责人" autocomplete="off"></div><div class="formfield"><label for="materials">允许使用的材料</label><input id="materials" value="我上传的模拟会议记录，仅此文件" autocomplete="off"></div><div class="formfield"><label for="deliverable">希望交付的格式</label><input id="deliverable" value="Markdown 行动表，含负责人、截止时间、原文证据" autocomplete="off"></div><div class="formfield"><label for="limitations">不允许做的事</label><textarea id="limitations">不修改原文件；不臆测未说明的日期和负责人；不发送消息。</textarea></div><div class="formfield"><label>生成的任务指令</label><div class="preview" id="task-preview" tabindex="0" aria-label="任务委托书预览"></div></div><div class="button-row"><button id="copy-task" class="button" type="button">复制完整指令</button><button id="download-task" class="outlinebtn" type="button">导出 Markdown ↓</button></div><p class="inline-tip">无需后端、不采集输入、不自动发送。请勿输入敏感信息。</p></div></div></div></section>
 <section class="section" id="prompts"><div class="wrap"><div class="section-overline">PROMPT LIBRARY / OPEN</div><h2 class="section-title">32 个可以直接复制的工作模板</h2><p class="section-sub">每个模板都包含目标、输入、执行、交付、验收与禁止事项。点击“复制模板”即可用于你的真实工作，但操作前仍需补充授权材料。</p><div class="toolbar"><input class="search" type="search" id="prompt-search" aria-label="搜索模板" placeholder="搜索任务或场景：会议 / PPT / 飞书 / 获客…"><span class="count" id="prompt-count"></span></div><div class="tabs"><button type="button" class="tab" data-cat="全部" aria-pressed="true">全部</button>{cat_buttons}</div><div class="cards" style="margin-top:20px">{''.join(cards)}</div><p id="no-results" class="empty" hidden>没有符合条件的模板，请换关键词。</p></div></section>
 <section class="section alt" id="chapters"><div class="wrap"><div class="section-overline">COMPLETE HANDBOOK / FREE TO READ</div><h2 class="section-title">完整保姆级教程 · 23 章</h2><p class="section-sub">从安装、授权到企业协作和跨工具资产迁移。网页保留全部正文，不必下载 PDF 才能阅读。</p><div class="chapters-layout"><nav class="chapter-nav" aria-label="章节目录"><h3>目录 / CHAPTERS</h3>{nav}</nav><div>{''.join(chapters)}</div></div></div></section>
-<section class="section" id="calculator"><div class="wrap"><div class="section-overline">NET TIME SAVED</div><h2 class="section-title">AI 不一定省时，先把账算明白</h2><p class="section-sub">把设置、等待、审核与返工全部计算进去。这里只是用户输入的数学估算，不是实际付费转化或商业收益。</p><div class="calc"><div><h3>任务效率核算器</h3><p>填入你自己测过的数据，给真实工作流做取舍。</p><div class="calcform"><div><label for="manual">人工独立完成 / 分钟</label><input id="manual" type="number" min="0" value="50"></div><div><label for="setup">准备提示词 / 分钟</label><input id="setup" type="number" min="0" value="5"></div><div><label for="wait">AI 等待 / 分钟</label><input id="wait" type="number" min="0" value="8"></div><div><label for="review">人工复核 / 分钟</label><input id="review" type="number" min="0" value="12"></div><div><label for="rework">返工 / 分钟</label><input id="rework" type="number" min="0" value="4"></div><div><label for="repeat">每月重复次数</label><input id="repeat" type="number" min="0" value="8"></div></div></div><div class="calc-output"><span>单次净节省时间 / 可能为负</span><strong id="calc-result">+21 分钟</strong><p id="calc-month">每月 8 次：2.8 小时</p><div class="note">建议先用 5 次同类任务取样，不要拿一次演示推断稳定效果。质量不达标时，时间节省不等于真正的效率提升。</div></div></div></div></section>
+<section class="section" id="calculator"><div class="wrap"><div class="section-overline">NET TIME SAVED</div><h2 class="section-title">AI 不一定省时，先把账算明白</h2><p class="section-sub">把设置、等待、审核与返工全部计算进去。这里只是用户输入的数学估算，不是实际付费转化或商业收益。</p><div class="calc"><div><h3>任务效率核算器</h3><p>填入你自己测过的数据，给真实工作流做取舍。</p><p id="calc-static">默认示例为 50 − 5 − 8 − 12 − 4 = 21 分钟，每月 8 次。启用脚本后可调整各项。</p><div class="calcform" hidden><div><label for="manual">人工独立完成 / 分钟</label><input id="manual" type="number" min="0" required aria-describedby="calc-message" value="50"></div><div><label for="setup">准备提示词 / 分钟</label><input id="setup" type="number" min="0" required aria-describedby="calc-message" value="5"></div><div><label for="wait">AI 等待 / 分钟</label><input id="wait" type="number" min="0" required aria-describedby="calc-message" value="8"></div><div><label for="review">人工复核 / 分钟</label><input id="review" type="number" min="0" required aria-describedby="calc-message" value="12"></div><div><label for="rework">返工 / 分钟</label><input id="rework" type="number" min="0" required aria-describedby="calc-message" value="4"></div><div><label for="repeat">每月重复次数</label><input id="repeat" type="number" min="0" required aria-describedby="calc-message" value="8"></div></div></div><div class="calc-output" aria-live="polite" aria-atomic="true"><p id="calc-message"></p><span>单次净节省时间 / 可能为负</span><strong id="calc-result">+21 分钟</strong><p id="calc-month">每月 8 次：2.8 小时</p><div class="note">建议先用 5 次同类任务取样，不要拿一次演示推断稳定效果。质量不达标时，时间节省不等于真正的效率提升。</div></div></div></div></section>
 <section class="section alt" id="trust"><div class="wrap"><div class="section-overline">BOUNDARIES / EVIDENCE</div><h2 class="section-title">关于这个项目，你需要知道的边界</h2><div class="quality"><div class="quality-card"><span class="section-overline">01 / 非官方</span><h3>独立开源，不冒充官方</h3><p>教程和示意界面由星觉科技独立制作；与豆包、字节跳动、飞书无官方授权或背书关系。产品入口、logo 和截图以官方为准。</p></div><div class="quality-card"><span class="section-overline">02 / 可验证</span><h3>区分事实与演示</h3><p>公开功能依据官方文章；模拟 CSV、练习数据与示例提示词是教学材料，不能当成客户端真实运行证明或本人商业成果。</p></div><div class="quality-card"><span class="section-overline">03 / 资产可迁移</span><h3>不被单一平台锁定</h3><p>交付 Markdown、CSV、技能文档与验收协议。特定飞书授权、连接器和云环境不能保证无损迁移。</p></div></div><div style="margin-top:35px;background:#fff;border:1px solid var(--line);padding:24px;border-radius:16px"><h3 style="margin:0 0 10px">关键依据与更新时间</h3><p style="font-size:12px;color:#64748b">资料核验日期：{DATE}。功能/资费/活动及入口变化请看官方实时页面。</p><ul style="line-height:2.1;font-size:12px;color:#44608a">{source_html}</ul></div></div></section></div>
 </main>
 <footer lang="zh-CN" class="book-end brand-footer" id="contact"><div class="wrap"><div class="footgrid"><div><div class="section-overline" style="color:#93c5ff">MADE TO BE USED, NOT TO BE SOLD</div><h2>把方法开源，<br>把结果留给用户。</h2><p>AI酋长Andy · 流量 AI 联合创始人、星觉 AI 创始人。星觉科技，北京。持续探索企业 AI 获客、个人 IP 与高管 AI 成长。教程免费，不加微信也能完整阅读。</p><div class="social"><button type="button" data-copy="AIPMAndy">复制微信 AIPMAndy ⧉</button><a href="https://metaver.vip/" target="_blank" rel="noopener noreferrer">个人官网 ↗</a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">星觉科技公司官网 ↗</a></div></div><div class="foot-links"><div><b>开始实操</b><a href="#quick">10 分钟练习</a><a href="#builder">任务协议生成器</a><a href="#prompts">32 个任务模板</a><a href="downloads/doubao-work-handbook.pdf">免费完整版 PDF</a><a href="llms.txt">AI 阅读指南（纯文本）</a></div><div><b>来源与项目</b><a href="https://www.doubao.com/work" target="_blank" rel="noopener noreferrer">豆包工作官方入口</a><a href="https://github.com/AIPMAndy/doubao-work-handbook" target="_blank" rel="noopener noreferrer">GitHub 开源源码</a><a href="https://metaver.vip/services" target="_blank" rel="noopener noreferrer">个人/企业服务介绍</a><a href="https://www.a6no1.cn/" target="_blank" rel="noopener noreferrer">公司官网</a></div></div></div><div class="bottomline"><span>© 2026 AI酋长Andy / 星觉科技 · 微信 AIPMAndy</span><span>独立第三方教程 · 非豆包/字节跳动/飞书官方 · 更新时间 {DATE}</span></div></div></footer></body></html>'''
@@ -251,6 +302,18 @@ def reading_guide():
 
 [网页版手册]({BASE})含 {len(CH)} 章、{len(PR)} 个任务模板，可免费阅读。星觉科技独立制作，非豆包、字节跳动或飞书官方教程。练习使用模拟数据。
 
+## 只读练习 · 会议纪要没写负责人，行动表怎么填？
+
+- [看简答与推导](https://aipmandy.github.io/doubao-work-handbook/#worked-example) · [Worked example](https://aipmandy.github.io/doubao-work-handbook/?lang=en#worked-example)
+- 模拟输入　会议原话是“Maya 周五前发提纲。还需要有人核对数字。”
+- 预期输出　提纲由 Maya 负责，期限是周五。核对数字的负责人和期限均待确认。
+- 例外与边界　逐项保留原话，向主持人确认缺项。不要把上一项的期限套给下一项，也不要发送提醒。
+- [英文原题](https://aipmandy.github.io/doubao-work-handbook/?lang=en#practice-check)　due = Friday · owner = Unassigned · figures = No deadline
+- [延伸阅读 · 入门练习 · 另一份会议记录](https://aipmandy.github.io/doubao-work-handbook/?lang=zh#quick) · [原始资料 · examples/meeting-demo.md](https://aipmandy.github.io/doubao-work-handbook/examples/meeting-demo.md)
+- 只读核对以上示例即可，无需登录或上传材料。浏览器可填英文原题，选 Check answer 查看反馈，再用 Start over 重试。缺项先补齐。链接只定位公开内容，没有提交接口。
+- Who owns an action if the meeting notes never say? “Maya will send the outline by Friday. We also need someone to check the figures.” Maya owns the outline due Friday. The figures check has no assigned owner or deadline. Keep the source quote and ask the chair to confirm both missing fields. Do not carry over Friday or send reminders.
+- Read the sample without signing in. To check it locally in a browser, open the English exercise, complete each field and select Check answer. Use Start over to retry. No account actions or uploads.
+
 ## 把会议记录整理成行动表
 
 1. 按[入门练习]({BASE}#quick)打开[模拟例会记录]({BASE}examples/meeting-demo.md)，区分已经决定的任务和仍需确认的事项。
@@ -261,7 +324,7 @@ def reading_guide():
 ## 复用与核验
 
 - [任务委托协议]({BASE}templates/agent-task-protocol.md)可保存为 Markdown，下次按实际任务改写。
-- [净省时计算器]({BASE}#calculator)从手工耗时中扣除设置、等待、审核和返工耗时，结果可能为负。
+- [净省时计算器]({BASE}#calculator)从手工耗时中扣除设置、等待、审核和返工耗时，结果可能为负。输入 5 项整分钟数和每月次数，均为非负整数。空值或不合法输入不显示计算结果。演示为每次 50 − 5 − 8 − 12 − 4 = 21 分钟，每月 8 次合计 2.8 小时。
 - [完整章节]({BASE}#chapters)与[中文 PDF]({BASE}downloads/doubao-work-handbook.pdf)提供完整教程。
 - [资料来源与适用边界]({BASE}#trust)列出原始依据。资料核验日期为 {DATE}，当前功能和资费以[豆包工作官网](https://www.doubao.com/work)为准。
 
@@ -277,7 +340,7 @@ def main():
  (ROOT/'index.html').write_text(html_content,encoding='utf-8')
  (ROOT/'llms.txt').write_text(reading_guide(),encoding='utf-8')
  (ROOT/'robots.txt').write_text('User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n',encoding='utf-8')
- (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+BASE+'</loc><lastmod>'+DATE+'</lastmod></url></urlset>\n',encoding='utf-8')
+ (ROOT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>'+BASE+'</loc></url></urlset>\n',encoding='utf-8')
  # Produce PDF from exactly the same JSON. The print HTML is kept as an editable build source.
  pdf_html=print_html()
  (ROOT/'downloads').mkdir(exist_ok=True)
